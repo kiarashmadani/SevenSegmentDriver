@@ -1,1 +1,9 @@
 #include "SevenSegment.h"
+
+SevenSegment::SevenSegment(const uint8_t (&PINS)[8])
+{
+    for (int i = 0; i < 7; i++)
+    {
+        segnmentPins[i] = PINS[i];
+    }
+}
