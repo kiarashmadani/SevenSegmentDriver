@@ -7,3 +7,8 @@ SevenSegment::SevenSegment(const uint8_t (&PINS)[8])
         segnmentPins[i] = PINS[i];
     }
 }
+
+void SevenSegment::init(CommonType type)
+{
+    commonType = type;
+}
