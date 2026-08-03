@@ -12,3 +12,11 @@ void SevenSegment::init(CommonType type)
 {
     commonType = type;
 }
+
+void SevenSegment::setCustomFont(uint8_t customFont[10])
+{
+    for (int i = 0; i < 10; i++)
+    {
+        font[i] = customFont[i];
+    }
+}
