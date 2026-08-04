@@ -5,6 +5,7 @@ SevenSegment::SevenSegment(const uint8_t (&PINS)[8])
     for (int i = 0; i < 8; i++)
     {
         segnmentPins[i] = PINS[i];
+        pinMode(segnmentPins[i], OUTPUT);
     }
 }
 
@@ -23,10 +24,21 @@ void SevenSegment::setCustomFont(uint8_t customFont[10])
 
 void SevenSegment::show(char character)
 {
-    uint8_t number = character + '0';
-    for (uint8_t i = 0; i < 8; i++)
+    uint8_t number = character - '0';
+    uint8_t pattern = font[number];
+
+    if (commonType == CommonType::ANODE)
     {
-        digitalWrite(segnmentPins[i], ((commonType == CommonType::ANODE) ? 
-        (font[i] & (1 << i)) : !(font[i] & (1 << i))));
+        for (uint8_t i = 0; i < 8; i++)
+        {
+            digitalWrite(segnmentPins[i], !(pattern & (0b10000000 >> i)));
+        }
+    }
+    else
+    {
+        for (uint8_t i = 0; i < 8; i++)
+        {
+            digitalWrite(segnmentPins[i], (pattern & (0b10000000 >> i)));
+        }
     }
 }
