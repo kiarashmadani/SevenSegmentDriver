@@ -12,12 +12,14 @@ public:
     SevenSegment(const uint8_t (&PINS)[8]);
     void init(CommonType type);
     void setCustomFont(uint8_t customFont[10]);
+    void show(char character);
 
 private:
     uint8_t segnmentPins[7]{};
     CommonType commonType;
 
-        uint8_t font[10] = 
+    // 0b(dp)(g)(f)(e)(d)(c)(b)(a)
+    uint8_t font[10] = 
     {
         0b00111111, // 0
         0b00000110, // 1
