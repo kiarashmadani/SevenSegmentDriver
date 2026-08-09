@@ -12,6 +12,8 @@ SevenSegment::SevenSegment(const uint8_t (&PINS)[8])
 void SevenSegment::init(CommonType type)
 {
     commonType = type;
+    for (int i = 0; i < 8; i++)
+        digitalWrite(segnmentPins[i], (commonType == CommonType::ANODE) ? HIGH : LOW);
 }
 
 void SevenSegment::setCustomFont(uint8_t customFont[10])
