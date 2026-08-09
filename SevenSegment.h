@@ -15,6 +15,7 @@ public:
     void init(CommonType type);
     void setCustomFont(uint8_t customFont[10]);
     void show(char character);
+    void show(uint8_t (&pattern)[8]);
 
 private:
     uint8_t segnmentPins[7]{};
