@@ -85,3 +85,43 @@ void SevenSegment::stopCounting()
 {
     show(0 + '0');
 }
+
+
+void SevenSegment::startLoading(unsigned long duration)
+{
+    unsigned long currentTime = millis();
+
+    static unsigned long prevTime = 0;
+    static uint8_t i = 0;
+    static bool direction = true;
+
+    if (currentTime - prevTime >= duration)
+    {
+        prevTime = currentTime;
+
+        uint8_t pin = segnmentPins[7 - i];
+
+        if (direction)
+        {
+            digitalWrite(
+            pin,
+            commonType == CommonType::ANODE ? LOW : HIGH
+            );
+        }
+        else
+        {
+            digitalWrite(
+            pin,
+            commonType == CommonType::ANODE ? HIGH : LOW
+            );
+        }
+
+        i++;
+
+        if (i >= 6)
+        {
+            i = 0;
+            direction = !direction;
+        }
+    }
+}
