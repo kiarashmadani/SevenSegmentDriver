@@ -17,6 +17,7 @@ public:
     void show(char character);
     void show(uint8_t (&pattern)[8]);
     void startCounting(unsigned long duration = 100);
+    void stopCounting();
 
 private:
     uint8_t segnmentPins[8]{};

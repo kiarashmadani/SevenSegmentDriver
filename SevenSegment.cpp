@@ -78,3 +78,8 @@ void SevenSegment::startCounting(unsigned long duration)
             i = 0;
     }
 }
+
+void SevenSegment::stopCounting()
+{
+    show(0 + '0');
+}
