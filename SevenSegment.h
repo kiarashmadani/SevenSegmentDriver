@@ -16,6 +16,7 @@ public:
     void setCustomFont(uint8_t customFont[10]);
     void show(char character);
     void show(uint8_t (&pattern)[8]);
+    void startCounting(unsigned long duration = 100);
 
 private:
     uint8_t segnmentPins[8]{};

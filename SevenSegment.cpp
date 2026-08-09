@@ -60,3 +60,21 @@ void SevenSegment::show(uint8_t (&pattern)[8])
         }
     }
 }
+
+void SevenSegment::startCounting(unsigned long duration)
+{
+    unsigned long currentTime = millis();
+    static unsigned long prevTime = 0;
+    static uint8_t i = 0;
+
+
+    if (currentTime - prevTime >= duration)
+    {
+        prevTime = currentTime;
+        show(i + '0');
+        i++;
+
+        if(i >= 10)
+            i = 0;
+    }
+}
