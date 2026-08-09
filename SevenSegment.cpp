@@ -51,14 +51,14 @@ void SevenSegment::show(uint8_t (&pattern)[8])
     {
         for (uint8_t i = 0; i < 8; i++)
         {
-            digitalWrite(segnmentPins[i], !((pattern[i] > 1 || pattern[i] < 0) ? LOW : pattern[i]));
+            digitalWrite(segnmentPins[i], !((pattern[i] > 1) ? LOW : pattern[i]));
         }
     }
     else
     {
         for (uint8_t i = 0; i < 8; i++)
         {
-            digitalWrite(segnmentPins[i], (pattern[i] > 1 || pattern[i] < 0) ? LOW : pattern[i]);
+            digitalWrite(segnmentPins[i], (pattern[i] > 1) ? LOW : pattern[i]);
         }
     }
 }
