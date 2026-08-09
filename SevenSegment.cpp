@@ -2,7 +2,7 @@
 
 SevenSegment::SevenSegment(const uint8_t (&PINS)[8])
 {
-    for (int i = 0; i < 8; i++)
+    for (uint8_t i = 0; i < 8; i++)
     {
         segnmentPins[i] = PINS[i];
         pinMode(segnmentPins[i], OUTPUT);
@@ -12,13 +12,13 @@ SevenSegment::SevenSegment(const uint8_t (&PINS)[8])
 void SevenSegment::init(CommonType type)
 {
     commonType = type;
-    for (int i = 0; i < 8; i++)
+    for (uint8_t i = 0; i < 8; i++)
         digitalWrite(segnmentPins[i], (commonType == CommonType::ANODE) ? HIGH : LOW);
 }
 
 void SevenSegment::setCustomFont(uint8_t customFont[10])
 {
-    for (int i = 0; i < 10; i++)
+    for (uint8_t i = 0; i < 10; i++)
     {
         font[i] = customFont[i];
     }
