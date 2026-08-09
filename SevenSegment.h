@@ -18,15 +18,12 @@ public:
     void show(uint8_t (&pattern)[8]);
 
 private:
-    uint8_t segnmentPins[7]{};
+    uint8_t segnmentPins[8]{};
     CommonType commonType;
 
     // 0b(dp)(g)(f)(e)(d)(c)(b)(a)
     uint8_t font[128] = 
     {
-        0b10000000, // .
-        0b00000000, // / Not Supported
-
         0b00111111, // 0
         0b00000110, // 1
         0b01011011, // 2
