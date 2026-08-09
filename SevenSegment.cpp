@@ -125,3 +125,8 @@ void SevenSegment::startLoading(unsigned long duration)
         }
     }
 }
+
+void SevenSegment::stopLoading()
+{
+    show(0 + '0');
+}

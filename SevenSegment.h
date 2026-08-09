@@ -19,6 +19,7 @@ public:
     void startCounting(unsigned long duration = 100);
     void stopCounting();
     void startLoading(unsigned long duration = 100);
+    void stopLoading();
 
 private:
     uint8_t segnmentPins[8]{};
